@@ -7,8 +7,15 @@ export function Sidebar() {
     <Navigation aria-label="Main">
       <MenuLabel>Menu</MenuLabel>
       {routes.map((route) => (
-        <MenuLink key={route.path} to={route.path} aria-label={route.text} title={route.text}>
-          <IconFrame><Icon icon={route.icon} /></IconFrame>
+        <MenuLink
+          key={route.path}
+          to={route.path}
+          aria-label={route.text}
+          title={route.text}
+        >
+          <IconFrame>
+            <Icon icon={route.icon} />
+          </IconFrame>
           {route.text}
         </MenuLink>
       ))}

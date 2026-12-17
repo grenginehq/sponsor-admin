@@ -1,16 +1,24 @@
+import { EmptyState } from "../../components/EmptyState";
 import { useState } from "react";
 import { Pagination } from "../../components/Pagination";
 import { AdminLayout } from "../../components/AdminLayout";
-import { AddButton, Card, Collection, Row, Title } from "../../components/AdminLayout/styles";
+import {
+  AddButton,
+  Card,
+  Collection,
+  Row,
+  Title,
+} from "../../components/AdminLayout/styles";
 import SponsorCategoryCard from "../../components/SponsorCategoryCard";
-import { categories } from "../../constants";
 import type { Category } from "../../types/category";
 import AddCategoryModal from "./AddCategoryModal";
 import DeleteCategoryModal from "./DeleteCategoryModal";
 import EditCategoryModal from "./EditCategoryModal";
+import { useGetAllCategoriesQuery } from "../../services/category";
 
 const ITEMS_PER_PAGE = 5;
 export function Categories() {
+  const { data: categories } = useGetAllCategoriesQuery();
   const [search, setSearch] = useState("");
   const [toggleCategoryModal, setToggleCategoryModal] = useState(false);
   const [toggleEditCategoryModal, setToggleEditCategoryModal] = useState(false);
@@ -22,11 +30,14 @@ export function Categories() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const query = search.trim().toLowerCase();
-  const filtered = categories.filter((item) =>
-    item.name.toLowerCase().includes(query),
-  );
+  const filtered = categories?.filter((item) =>
+    item?.name?.toLowerCase().includes(query),
+  ) ?? [];
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const paginatedCategories = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const paginatedCategories = filtered?.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE,
+  );
 
   function handleSearch(value: string) {
     setSearch(value);
@@ -44,14 +55,38 @@ export function Categories() {
   };
 
   return (
-    <AdminLayout search={search} searchLabel="Search categories" onSearchChange={handleSearch}>
+    <AdminLayout
+      search={search}
+      searchLabel="Search categories"
+      onSearchChange={handleSearch}
+    >
       <Row>
         <Title>Sponsor Categories</Title>
         <AddButton onClick={() => setToggleCategoryModal(true)}>
           Add Sponsor Category
         </AddButton>
       </Row>
-      {filtered.length === 0 && <Card role="status">No categories found.</Card>}
+      {filtered?.length === 0 && (
+        <Card>
+          <EmptyState
+            icon="categoriesCard"
+            title={query ? "No matching categories" : "It’s empty here"}
+            hint={
+              query
+                ? "Try a different search."
+                : "Add your first sponsor category."
+            }
+            action={
+              query
+                ? { label: "Clear search", onClick: () => handleSearch("") }
+                : {
+                    label: "+ Add sponsor category",
+                    onClick: () => setToggleCategoryModal(true),
+                  }
+            }
+          />
+        </Card>
+      )}
       <Collection>
         {paginatedCategories?.map((category, index) => {
           return (
@@ -64,10 +99,10 @@ export function Categories() {
           );
         })}
       </Collection>
-      {filtered.length > ITEMS_PER_PAGE && (
+      {(filtered?.length ?? 0) > ITEMS_PER_PAGE && (
         <Pagination
           currentPage={currentPage}
-          totalCount={filtered.length}
+          totalCount={filtered!.length}
           siblingCount={1}
           boundaryCount={1}
           pageSize={ITEMS_PER_PAGE}

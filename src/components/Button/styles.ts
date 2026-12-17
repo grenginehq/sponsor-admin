@@ -29,7 +29,7 @@ export const StyledButton = styled.button<{ variant: ButtonVariant }>`
   border: ${({ variant }) => (variant === "outlined" ? `1px solid ${primary}` : "none")};
 
   &:hover {
-    border: ${({ variant }) => (variant === "danger" ? `1px solid ${red}`: variant === "outlined" ? "none" : `1px solid ${primary}`)};
+    border: ${({ variant }) => (variant === "danger" ? `1px solid ${red}` : variant === "outlined" ? "none" : `1px solid ${primary}`)};
     color: ${({ variant }) => (variant === "danger" ? red : primary)};
     background-color: transparent;
 

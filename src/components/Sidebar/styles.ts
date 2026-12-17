@@ -18,7 +18,9 @@ export const Navigation = styled.nav`
 
 export const MenuLabel = styled.span`
   color: #626262;
-  @media (max-width: 1100px), (max-height: 560px) { display: none; }
+  @media (max-width: 1100px), (max-height: 560px) {
+    display: none;
+  }
 `;
 
 export const MenuLink = styled(NavLink)`
@@ -39,7 +41,9 @@ export const MenuLink = styled(NavLink)`
     gap: 0;
     padding: 12px 0;
   }
-  &:hover { background: ${secondary19}; }
+  &:hover {
+    background: ${secondary19};
+  }
   &[aria-current="page"] {
     background: ${primary};
     color: white;

@@ -1,10 +1,18 @@
+import type { Category } from './category';
+
 export type Event = {
-  title: string;
-  description: string;
-  image: string;
-  category: string;
-  date: string;
-  totalAmount: number;
-  totalReceived: number;
-  currency: string;
+  id: number;
+  name: string | null;
+  totalAmount: number | null;
+  raisedAmount: number | null;
+  category: Category | null;
+  description: string | null;
+  noOfSponsors: number | null;
+  date: string | null;
+  organizer: string | null;
+  image: string | null;
+};
+
+export type EventRequest = Omit<Event, 'id' | 'category'> & {
+  category?: Pick<Category, 'id'> | null;
 };

@@ -1,46 +1,58 @@
+import { tableOverlay } from "../../components/EmptyState/tableOverlay";
 import { AgGridReact } from "ag-grid-react";
 import type { ColDef } from "ag-grid-community";
 import { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
 
 import { AdminLayout } from "../../components/AdminLayout";
-import { Card, ExportButton, Row, Title, sponsorTheme } from "../../components/AdminLayout/styles";
-import { users } from "../../constants";
-import type { User } from "../../types/user";
+import {
+  Card,
+  ExportButton,
+  Row,
+  Title,
+  sponsorTheme,
+} from "../../components/AdminLayout/styles";
+import type { SponsorDto } from "../../types/sponsor";
+import { useGetAllSponsorsQuery } from "../../services/sponsor";
 
 export function Users() {
+  const { data: users } = useGetAllSponsorsQuery();
+
   const [search, setSearch] = useState("");
-  const colDefs: ColDef<User>[] = useMemo(() => {
+  const colDefs: ColDef<SponsorDto>[] = useMemo(() => {
     return [
-      { field: "name", flex: 1 },
-      { field: "email", flex: 1, minWidth: 220 },
-      {
-        field: "countryCode",
-        flex: 1,
-      },
+      { field: "firstName", flex: 1 },
+      { field: "lastName", flex: 1 },
+      { field: "emailAddress", flex: 1, minWidth: 220 },
       { field: "mobileNumber", flex: 1 },
     ];
   }, []);
 
   const handleExport = () => {
-    const exportData = users.map((user) => ({
-      Name: user.name,
-      Email: user.email,
-      CountryCode: user.countryCode,
+    const exportData = users?.map((user) => ({
+      FirstName: user.firstName,
+      LastName: user.lastName,
+      Email: user.emailAddress,
       MobileNumber: user.mobileNumber,
     }));
 
-    const worksheet = XLSX.utils.json_to_sheet(exportData);
+    if (exportData) {
+      const worksheet = XLSX.utils.json_to_sheet(exportData);
 
-    const workbook = XLSX.utils.book_new();
+      const workbook = XLSX.utils.book_new();
 
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Users");
 
-    XLSX.writeFile(workbook, "users.xlsx");
+      XLSX.writeFile(workbook, "users.xlsx");
+    }
   };
 
   return (
-    <AdminLayout search={search} searchLabel="Search users" onSearchChange={setSearch}>
+    <AdminLayout
+      search={search}
+      searchLabel="Search users"
+      onSearchChange={setSearch}
+    >
       <Row>
         <Title>Users</Title>
         <ExportButton onClick={handleExport}>↓ Export all</ExportButton>
@@ -49,11 +61,14 @@ export function Users() {
         <AgGridReact
           theme={sponsorTheme}
           quickFilterText={search}
+          overlayComponentSelector={tableOverlay("users", "usersCard", () =>
+            setSearch(""),
+          )}
           defaultColDef={{ minWidth: 145 }}
           pagination
           paginationPageSize={10}
           paginationPageSizeSelector={false}
-          rowData={users}
+          rowData={users ?? []}
           columnDefs={colDefs}
           domLayout="autoHeight"
         />

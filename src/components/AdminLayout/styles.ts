@@ -6,7 +6,10 @@ import { primary, secondary19 } from "../../styles/abstracts/colors";
 export const Layout = styled.div`
   background: #f6f6f6;
   color: #151515;
-  font: 15px/1.45 Inter, Arial, sans-serif;
+  font:
+    15px/1.45 Inter,
+    Arial,
+    sans-serif;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
@@ -20,7 +23,9 @@ export const Layout = styled.div`
     grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
   }
-  @media (max-width: 800px) { padding: 10px; }
+  @media (max-width: 800px) {
+    padding: 10px;
+  }
 `;
 
 export const Content = styled.main`
@@ -46,12 +51,19 @@ export const Title = styled.h1`
   letter-spacing: -0.04em;
   font-size: 32px;
   font-weight: 500;
-  @media (max-width: 800px) { font-size: 26px; }
+  @media (max-width: 800px) {
+    font-size: 26px;
+  }
 `;
 
 export const Card = styled.section`
+  &:has([data-empty-state="table"]) {
+    --table-empty-height: clamp(360px, 48dvh, 480px);
+  }
   ${surface}
-  @media (max-width: 800px) { padding: 12px; }
+  @media (max-width: 800px) {
+    padding: 12px;
+  }
 `;
 
 export const CardTitle = styled.h2`
@@ -74,11 +86,14 @@ export const TableHeader = styled(Row)`
 export const ExportButton = styled.button`
   ${control}
   cursor: pointer;
-  &:hover { background: ${secondary19}; }
+  &:hover {
+    background: ${secondary19};
+  }
 `;
 
 export const sponsorTheme = themeQuartz.withParams({
   wrapperBorder: false,
+  autoHeightMinBodyHeight: "var(--table-empty-height, 150px)",
   headerBackgroundColor: "#f8f8fa",
   rowBorder: false,
   rowHeight: 52,
@@ -90,7 +105,9 @@ export const AddButton = styled.button`
   color: white;
   border-color: ${primary};
   cursor: pointer;
-  &:hover { filter: brightness(1.12); }
+  &:hover {
+    filter: brightness(1.12);
+  }
 `;
 
 export const Collection = styled.div`

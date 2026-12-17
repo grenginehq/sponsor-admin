@@ -9,8 +9,12 @@ export const Trigger = styled.button`
   ${aligned}
   ${control}
   cursor: pointer;
-  &:hover { border-color: ${primary}; }
-  &:focus-visible { outline: 2px solid ${primary}; }
+  &:hover {
+    border-color: ${primary};
+  }
+  &:focus-visible {
+    outline: 2px solid ${primary};
+  }
   &::after {
     content: "";
     width: 7px;
@@ -33,7 +37,9 @@ export const Dropdown = styled.div`
   border-radius: 18px;
   color: #221b29;
   font-size: 14px;
-  box-shadow: 0 12px 36px #25103322, 0 2px 6px #2510330a;
+  box-shadow:
+    0 12px 36px #25103322,
+    0 2px 6px #2510330a;
   &:popover-open {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -96,11 +102,16 @@ export const CalendarDay = styled(DayButton)`
   && {
     margin: auto;
     font-size: 14px;
-    font-weight: ${({ modifiers }) => modifiers.selected ? 600 : 400};
-    box-shadow: ${({ modifiers }) => modifiers.today ? `inset 0 0 0 2px ${yellow02}` : "none"};
+    font-weight: ${({ modifiers }) => (modifiers.selected ? 600 : 400)};
+    box-shadow: ${({ modifiers }) => (modifiers.today ? `inset 0 0 0 2px ${yellow02}` : "none")};
   }
-  &:hover { box-shadow: inset 0 0 0 2px #b993cf; }
-  &:focus-visible { outline: 2px solid ${primary}; outline-offset: 1px; }
+  &:hover {
+    box-shadow: inset 0 0 0 2px #b993cf;
+  }
+  &:focus-visible {
+    outline: 2px solid ${primary};
+    outline-offset: 1px;
+  }
 `;
 
 export const MonthButton = styled.button`
@@ -109,14 +120,22 @@ export const MonthButton = styled.button`
     border-radius: 50%;
     background: white;
   }
-  &:hover { background: #f7f3fa; }
-  &:focus-visible { outline: 2px solid ${primary}; }
+  &:hover {
+    background: #f7f3fa;
+  }
+  &:focus-visible {
+    outline: 2px solid ${primary};
+  }
 `;
 
 export const calendarStyles = {
   months: { maxWidth: "100%" },
   month: { width: "100%" },
-  month_grid: { border: "none", borderCollapse: "separate", borderSpacing: "0 2px" },
+  month_grid: {
+    border: "none",
+    borderCollapse: "separate",
+    borderSpacing: "0 2px",
+  },
   weekday: { color: "#756b7e", fontSize: 12 },
   caption_label: { fontWeight: 600, fontSize: 16 },
   chevron: { width: 17, height: 17 },
@@ -132,10 +151,18 @@ export const Actions = styled.div`
 
 export const Apply = styled(AddButton)`
   font-weight: 600;
-  &:disabled { opacity: 0.45; cursor: not-allowed; }
-  &:focus-visible { outline: 2px solid ${primary}; outline-offset: 2px; }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  &:focus-visible {
+    outline: 2px solid ${primary};
+    outline-offset: 2px;
+  }
 `;
 
 export const Cancel = styled(ExportButton)`
-  &:focus-visible { outline: 2px solid ${primary}; }
+  &:focus-visible {
+    outline: 2px solid ${primary};
+  }
 `;

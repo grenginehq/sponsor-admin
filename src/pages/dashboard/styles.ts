@@ -11,7 +11,10 @@ export const MetricIcon = styled.span`
   width: 40px;
   height: 40px;
   background: ${secondary19};
-  @media (max-width: 800px) { width: 30px; height: 30px; }
+  @media (max-width: 800px) {
+    width: 30px;
+    height: 30px;
+  }
 `;
 
 export const Metrics = styled.div`
@@ -25,13 +28,17 @@ export const Metrics = styled.div`
 `;
 
 export const MetricCard = styled(Card)`
-  @media (min-width: 801px) { padding: 16px; }
+  @media (min-width: 801px) {
+    padding: 16px;
+  }
 `;
 
 export const MetricLabel = styled(Row)`
   color: #444;
   gap: 4px;
-  @media (max-width: 800px) { font-size: 13px; }
+  @media (max-width: 800px) {
+    font-size: 13px;
+  }
 `;
 
 export const MetricValue = styled.strong`
@@ -46,7 +53,9 @@ export const Charts = styled.div`
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   gap: 22px;
-  @media (max-width: 800px) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 `;
 
 export const PaymentView = styled.select`
@@ -74,7 +83,7 @@ export const LegendItem = styled.span<{ remaining?: boolean }>`
   gap: 6px;
   &::before {
     content: "";
-    background: ${({ remaining }) => remaining ? primary : yellow02};
+    background: ${({ remaining }) => (remaining ? primary : yellow02)};
     width: 10px;
     height: 10px;
     border-radius: 3px;

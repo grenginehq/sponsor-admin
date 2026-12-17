@@ -31,7 +31,7 @@ const loadOptions: LoadOptions<CategoryOption, any, { page: number }> = async (
 ) => {
   // const data = await fetchProjects(search, page)
   const data: Category[] | [] = [];
-  const categories:  Category[] | [] = data || [];
+  const categories: Category[] | [] = data || [];
 
   // Map the nested structure to extract the actual project data
   const options: CategoryOption[] = categories

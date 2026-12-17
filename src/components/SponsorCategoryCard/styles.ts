@@ -9,7 +9,6 @@ export const StyledSponsorCategoryCard = styled.div`
   min-height: 64px;
   justify-content: space-between;
   align-items: center;
-
 `;
 
 export const SponsorCategoryCardName = styled.p`

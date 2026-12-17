@@ -1,10 +1,23 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { CustomComponents, DateRange as CalendarRange } from "react-day-picker";
+import type {
+  CustomComponents,
+  DateRange as CalendarRange,
+} from "react-day-picker";
 import { Icon } from "../Icon";
 import { IconFrame } from "../Sidebar/styles";
 import {
-  Actions, Apply, Calendar, Cancel, DateLabel, Dropdown, Heading, Selection,
-  Trigger, CalendarDay, MonthButton, calendarStyles,
+  Actions,
+  Apply,
+  Calendar,
+  Cancel,
+  DateLabel,
+  Dropdown,
+  Heading,
+  Selection,
+  Trigger,
+  CalendarDay,
+  MonthButton,
+  calendarStyles,
 } from "./styles";
 
 const calendarComponents: Partial<CustomComponents> = {
@@ -21,7 +34,10 @@ interface Props {
 }
 
 const formatter = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
 });
 
 export function DateRangePicker({ value, onChange }: Props) {
@@ -52,7 +68,10 @@ export function DateRangePicker({ value, onChange }: Props) {
 
     const rect = button.getBoundingClientRect();
     const width = Math.min(360, window.innerWidth - 24);
-    const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12));
+    const left = Math.max(
+      12,
+      Math.min(rect.right - width, window.innerWidth - width - 12),
+    );
     const below = window.innerHeight - rect.bottom - 20;
     const above = rect.top - 20;
     const openAbove = below < 500 && above > below;
@@ -86,11 +105,25 @@ export function DateRangePicker({ value, onChange }: Props) {
 
   return (
     <>
-      <Trigger type="button" ref={trigger} popoverTarget={id} onClick={prepareDropdown}>
-        <IconFrame><Icon icon="calendar" /></IconFrame>
-        {formatter.format(new Date(value.start))} – {formatter.format(new Date(value.end))}
+      <Trigger
+        type="button"
+        ref={trigger}
+        popoverTarget={id}
+        onClick={prepareDropdown}
+      >
+        <IconFrame>
+          <Icon icon="calendar" />
+        </IconFrame>
+        {formatter.format(new Date(value.start))} –{" "}
+        {formatter.format(new Date(value.end))}
       </Trigger>
-      <Dropdown id={id} ref={dropdown} popover="auto" role="group" aria-label="Payment date range">
+      <Dropdown
+        id={id}
+        ref={dropdown}
+        popover="auto"
+        role="group"
+        aria-label="Payment date range"
+      >
         <Heading>Payment date range</Heading>
         <Selection aria-live="polite">
           <div>
@@ -118,10 +151,14 @@ export function DateRangePicker({ value, onChange }: Props) {
           onSelect={selectRange}
         />
         <Actions>
-          <Cancel onClick={() => dropdown.current?.hidePopover()}>Cancel</Cancel>
+          <Cancel onClick={() => dropdown.current?.hidePopover()}>
+            Cancel
+          </Cancel>
           <Apply
             disabled={!draft?.from}
-            onClick={() => draft && apply({ from: draft.from, to: draft.to ?? draft.from })}
+            onClick={() =>
+              draft && apply({ from: draft.from, to: draft.to ?? draft.from })
+            }
           >
             {draft?.to ? "Apply" : "Apply single day"}
           </Apply>

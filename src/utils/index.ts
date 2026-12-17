@@ -1,8 +1,10 @@
-import type { Payment } from "../../types/payment";
-import type { DateRange } from "../../components/DateRangePicker";
+import type { DateRange } from "../components/DateRangePicker";
+import type { PaymentDto } from "../types/payment";
 
 const label = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric", month: "short", timeZone: "UTC",
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
 });
 
 function shiftDays(date: string, days: number) {
@@ -12,22 +14,24 @@ function shiftDays(date: string, days: number) {
 }
 
 export function groupPayments(
-  payments: Pick<Payment, "date" | "totalAmount">[],
+  payments: Pick<PaymentDto, "date" | "event">[],
   range: DateRange,
   weekly: boolean,
 ) {
   let count = 0;
   let total = 0;
   const totals = new Map<string, number>();
-  for (const { date, totalAmount } of payments) {
+  for (const { date, event } of payments) {
     if (date < range.start || date > range.end) continue;
     count++;
-    total += totalAmount;
-    const start = weekly ? shiftDays(date, -((new Date(date).getUTCDay() + 6) % 7)) : date;
-    totals.set(start, (totals.get(start) ?? 0) + totalAmount);
+    total += (event?.totalAmount ?? 0);
+    const start = weekly
+      ? shiftDays(date, -((new Date(date).getUTCDay() + 6) % 7))
+      : date;
+    totals.set(start, (totals.get(start) ?? 0) + (event?.totalAmount ?? 0));
   }
 
-  const chartData = [...totals.keys()].sort().map(start => {
+  const chartData = [...totals.keys()].sort().map((start) => {
     const end = weekly ? shiftDays(start, 6) : start;
     const from = start < range.start ? range.start : start;
     const to = end > range.end ? range.end : end;
