@@ -1,7 +1,9 @@
+import { surface } from "../../styles/dashboard";
 import styled from "@emotion/styled";
 import { black } from "../../styles/abstracts/colors";
 
 export const StyledSponsorCard = styled.div`
+  ${surface}
   width: 100%;
   display: flex;
   flex-direction: column;

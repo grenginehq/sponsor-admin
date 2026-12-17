@@ -1,14 +1,15 @@
+import { surface } from "../../styles/dashboard";
 import styled from "@emotion/styled";
-import { black, secondary05 } from "../../styles/abstracts/colors";
+import { black } from "../../styles/abstracts/colors";
 
 export const StyledSponsorCategoryCard = styled.div`
+  ${surface}
   display: flex;
   padding: 16px;
-  height: 56px;
+  min-height: 64px;
   justify-content: space-between;
   align-items: center;
-  border-radius: 8px;
-  background: ${secondary05};
+
 `;
 
 export const SponsorCategoryCardName = styled.p`

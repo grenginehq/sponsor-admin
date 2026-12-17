@@ -1,26 +1,17 @@
-import { useMemo, useState } from "react";
-import { Button } from "../../components/Button";
+import { useState } from "react";
 import { Pagination } from "../../components/Pagination";
-import { Sidebar } from "../../components/Sidebar";
+import { AdminLayout } from "../../components/AdminLayout";
+import { AddButton, Card, Collection, Row, Title } from "../../components/AdminLayout/styles";
 import { SponsorCard } from "../../components/SponsorCard";
 import { events } from "../../constants";
 import AddEventModal from "./AddEventModal";
-import {
-  EventsButton,
-  EventsDescription,
-  EventsGrid,
-  EventsHeader,
-  EventsHeading,
-  EventsMainContent,
-  EventsPagination,
-  StyledEvents,
-} from "./styles";
 import ViewEventModal from "./ViewEventModal";
 import type { Event } from "../../types/event";
 import DeleteEventModal from "./DeleteEventModal";
 import EditEventModal from "./EditEventModal";
 const ITEMS_PER_PAGE = 5;
 export function Events() {
+  const [search, setSearch] = useState("");
   const [toggleEventModal, setToggleEventModal] = useState(false);
   const [toggleEditEventModal, setToggleEditEventModal] = useState(false);
   const [toggleDeleteEventModal, setToggleDeleteEventModal] = useState(false);
@@ -28,10 +19,17 @@ export function Events() {
   const [selectedEvent, setSelectedEvent] = useState<Event | undefined>();
 
   const [currentPage, setCurrentPage] = useState(1);
-  const paginatedEvents = useMemo(() => {
-    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    return events.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-  }, [events, currentPage, ITEMS_PER_PAGE]);
+  const query = search.trim().toLowerCase();
+  const filtered = events.filter((item) =>
+    [item.title, item.category, item.date].join(" ").toLowerCase().includes(query),
+  );
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedEvents = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  function handleSearch(value: string) {
+    setSearch(value);
+    setCurrentPage(1);
+  }
 
   const handleOpenEditEvent = () => {
     setToggleViewEventModal(false);
@@ -49,66 +47,64 @@ export function Events() {
   };
 
   return (
-    <StyledEvents>
-      <Sidebar />
-      <EventsMainContent>
-        <EventsHeader>
-          <EventsHeading>Sponsor Events</EventsHeading>
-          <EventsDescription>
-            View and manage all sponsor events.
-          </EventsDescription>
-        </EventsHeader>
-        <EventsButton>
-          <Button
-            handleClick={() => setToggleEventModal(!toggleEventModal)}
-            type="button"
-            variant="primary"
-            label="Add Sponsor Event"
-          />
-        </EventsButton>
-        <EventsGrid>
-          {paginatedEvents?.map((event, index) => {
-            return (
-              <SponsorCard
-                handleOpenViewEvent={() => handleOpenViewEvent(event)}
-                key={`event_${index + 1}`}
-                event={event}
-              />
-            );
-          })}
-        </EventsGrid>
-        <EventsPagination>
-          <Pagination
-            currentPage={currentPage}
-            totalCount={events.length}
-            siblingCount={1}
-            boundaryCount={1}
-            pageSize={ITEMS_PER_PAGE}
-            onPageChange={(page) => setCurrentPage(page)}
-          />
-        </EventsPagination>
-      </EventsMainContent>
-      <AddEventModal
-        toggleModal={toggleEventModal}
-        setToggleModal={setToggleEventModal}
-      />
-      <DeleteEventModal
-        toggleModal={toggleDeleteEventModal}
-        setToggleModal={setToggleDeleteEventModal}
-        event={selectedEvent}
-      />
-      <EditEventModal
-        toggleModal={toggleEditEventModal}
-        setToggleModal={setToggleEditEventModal}
-        event={selectedEvent}
-      />
-      <ViewEventModal
-        event={selectedEvent}
-        handleOpenEditEvent={handleOpenEditEvent}
-        handleOpenDeleteEvent={handleOpenDeleteEvent}
-        toggleModal={toggleViewEventModal}
-        setToggleModal={setToggleViewEventModal}
-      />
-    </StyledEvents>
+    <AdminLayout search={search} searchLabel="Search events" onSearchChange={handleSearch}>
+      <Row>
+        <Title>Sponsor Events</Title>
+        <AddButton onClick={() => setToggleEventModal(true)}>
+          Add Sponsor Event
+        </AddButton>
+      </Row>
+      {filtered.length === 0 && <Card role="status">No events found.</Card>}
+      <Collection>
+        {paginatedEvents?.map((event, index) => {
+          return (
+            <SponsorCard
+              handleOpenViewEvent={() => handleOpenViewEvent(event)}
+              key={`event_${index + 1}`}
+              event={event}
+            />
+          );
+        })}
+      </Collection>
+      {filtered.length > ITEMS_PER_PAGE && (
+        <Pagination
+          currentPage={currentPage}
+          totalCount={filtered.length}
+          siblingCount={1}
+          boundaryCount={1}
+          pageSize={ITEMS_PER_PAGE}
+          onPageChange={setCurrentPage}
+        />
+      )}
+      {toggleEventModal && (
+        <AddEventModal
+          toggleModal={toggleEventModal}
+          setToggleModal={setToggleEventModal}
+        />
+      )}
+      {toggleDeleteEventModal && (
+        <DeleteEventModal
+          toggleModal={toggleDeleteEventModal}
+          setToggleModal={setToggleDeleteEventModal}
+          event={selectedEvent}
+        />
+      )}
+      {toggleEditEventModal && (
+        <EditEventModal
+          toggleModal={toggleEditEventModal}
+          setToggleModal={setToggleEditEventModal}
+          event={selectedEvent}
+        />
+      )}
+      {toggleViewEventModal && (
+        <ViewEventModal
+          event={selectedEvent}
+          handleOpenEditEvent={handleOpenEditEvent}
+          handleOpenDeleteEvent={handleOpenDeleteEvent}
+          toggleModal={toggleViewEventModal}
+          setToggleModal={setToggleViewEventModal}
+        />
+      )}
+    </AdminLayout>
   );
 }

@@ -15,7 +15,7 @@ export const routes: Route[] = [
   {
     text: "Sponsor Categories",
     path: "/sponsor-categories",
-    icon: "dashboard",
+    icon: "categoriesCard",
   },
   {
     text: "Sponsor Events",

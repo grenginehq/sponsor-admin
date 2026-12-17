@@ -1,26 +1,17 @@
-import { useMemo, useState } from "react";
-import { Button } from "../../components/Button";
+import { useState } from "react";
 import { Pagination } from "../../components/Pagination";
-import { Sidebar } from "../../components/Sidebar";
+import { AdminLayout } from "../../components/AdminLayout";
+import { AddButton, Card, Collection, Row, Title } from "../../components/AdminLayout/styles";
 import SponsorCategoryCard from "../../components/SponsorCategoryCard";
 import { categories } from "../../constants";
 import type { Category } from "../../types/category";
 import AddCategoryModal from "./AddCategoryModal";
 import DeleteCategoryModal from "./DeleteCategoryModal";
 import EditCategoryModal from "./EditCategoryModal";
-import {
-  CategoriesButton,
-  CategoriesDescription,
-  CategoriesGrid,
-  CategoriesHeader,
-  CategoriesHeading,
-  CategoriesMainContent,
-  CategoriesPagination,
-  StyledCategories,
-} from "./styles";
 
 const ITEMS_PER_PAGE = 5;
 export function Categories() {
+  const [search, setSearch] = useState("");
   const [toggleCategoryModal, setToggleCategoryModal] = useState(false);
   const [toggleEditCategoryModal, setToggleEditCategoryModal] = useState(false);
   const [toggleDeleteCategoryModal, setToggleDeleteCategoryModal] =
@@ -30,10 +21,17 @@ export function Categories() {
   >();
 
   const [currentPage, setCurrentPage] = useState(1);
-  const paginatedCategories = useMemo(() => {
-    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    return categories.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-  }, [categories, currentPage, ITEMS_PER_PAGE]);
+  const query = search.trim().toLowerCase();
+  const filtered = categories.filter((item) =>
+    item.name.toLowerCase().includes(query),
+  );
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedCategories = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  function handleSearch(value: string) {
+    setSearch(value);
+    setCurrentPage(1);
+  }
 
   const handleOpenEdit = (category: Category) => {
     setToggleEditCategoryModal(!toggleEditCategoryModal);
@@ -46,60 +44,56 @@ export function Categories() {
   };
 
   return (
-    <StyledCategories>
-      <Sidebar />
-      <CategoriesMainContent>
-        <CategoriesHeader>
-          <CategoriesHeading>Sponsor Categories</CategoriesHeading>
-          <CategoriesDescription>
-            View and manage all sponsor categories.
-          </CategoriesDescription>
-        </CategoriesHeader>
-        <CategoriesButton>
-          <Button
-            type="button"
-            variant="primary"
-            label="Add Sponsor Category"
-            handleClick={() => setToggleCategoryModal(!toggleCategoryModal)}
-          />
-        </CategoriesButton>
-        <CategoriesGrid>
-          {paginatedCategories?.map((category, index) => {
-            return (
-              <SponsorCategoryCard
-                key={`Category_${index + 1}`}
-                category={category}
-                handleOpenEdit={() => handleOpenEdit(category)}
-                handleOpenDelete={() => handleOpenDelete(category)}
-              />
-            );
-          })}
-        </CategoriesGrid>
-        <CategoriesPagination>
-          <Pagination
-            currentPage={currentPage}
-            totalCount={categories.length}
-            siblingCount={1}
-            boundaryCount={1}
-            pageSize={ITEMS_PER_PAGE}
-            onPageChange={(page) => setCurrentPage(page)}
-          />
-        </CategoriesPagination>
-      </CategoriesMainContent>
-      <AddCategoryModal
-        toggleModal={toggleCategoryModal}
-        setToggleModal={setToggleCategoryModal}
-      />
-      <EditCategoryModal
-        toggleModal={toggleEditCategoryModal}
-        setToggleModal={setToggleEditCategoryModal}
-        category={selectedCategory}
-      />
-      <DeleteCategoryModal
-        toggleModal={toggleDeleteCategoryModal}
-        setToggleModal={setToggleDeleteCategoryModal}
-        category={selectedCategory}
-      />
-    </StyledCategories>
+    <AdminLayout search={search} searchLabel="Search categories" onSearchChange={handleSearch}>
+      <Row>
+        <Title>Sponsor Categories</Title>
+        <AddButton onClick={() => setToggleCategoryModal(true)}>
+          Add Sponsor Category
+        </AddButton>
+      </Row>
+      {filtered.length === 0 && <Card role="status">No categories found.</Card>}
+      <Collection>
+        {paginatedCategories?.map((category, index) => {
+          return (
+            <SponsorCategoryCard
+              key={`Category_${index + 1}`}
+              category={category}
+              handleOpenEdit={() => handleOpenEdit(category)}
+              handleOpenDelete={() => handleOpenDelete(category)}
+            />
+          );
+        })}
+      </Collection>
+      {filtered.length > ITEMS_PER_PAGE && (
+        <Pagination
+          currentPage={currentPage}
+          totalCount={filtered.length}
+          siblingCount={1}
+          boundaryCount={1}
+          pageSize={ITEMS_PER_PAGE}
+          onPageChange={setCurrentPage}
+        />
+      )}
+      {toggleCategoryModal && (
+        <AddCategoryModal
+          toggleModal={toggleCategoryModal}
+          setToggleModal={setToggleCategoryModal}
+        />
+      )}
+      {toggleEditCategoryModal && (
+        <EditCategoryModal
+          toggleModal={toggleEditCategoryModal}
+          setToggleModal={setToggleEditCategoryModal}
+          category={selectedCategory}
+        />
+      )}
+      {toggleDeleteCategoryModal && (
+        <DeleteCategoryModal
+          toggleModal={toggleDeleteCategoryModal}
+          setToggleModal={setToggleDeleteCategoryModal}
+          category={selectedCategory}
+        />
+      )}
+    </AdminLayout>
   );
 }

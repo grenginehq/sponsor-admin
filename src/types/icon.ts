@@ -1,4 +1,8 @@
 export type IconNames =
+  | "paymentsCard"
+  | "sponsorEventsCard"
+  | "usersCard"
+  | "categoriesCard"
   | "knot"
   | "logo"
   | "dashboard"

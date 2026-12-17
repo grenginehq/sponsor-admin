@@ -1,27 +1,17 @@
 import { routes } from "../../constants";
 import { Icon } from "../Icon";
-import {
-  SidebarLink,
-  SidebarLinkContainer,
-  SidebarLinksContainer,
-  StyledSidebar,
-} from "./styles";
+import { IconFrame, MenuLabel, MenuLink, Navigation } from "./styles";
 
-export const Sidebar = () => {
+export function Sidebar() {
   return (
-    <StyledSidebar>
-      <Icon icon="logo" />
-      <SidebarLinksContainer>
-        {routes?.map((route, index) => {
-          return (
-            <SidebarLinkContainer key={`link_${index + 1}`}>
-              <SidebarLink to={route.path}>
-                <Icon icon={route?.icon} /> {route.text}
-              </SidebarLink>
-            </SidebarLinkContainer>
-          );
-        })}
-      </SidebarLinksContainer>
-    </StyledSidebar>
+    <Navigation aria-label="Main">
+      <MenuLabel>Menu</MenuLabel>
+      {routes.map((route) => (
+        <MenuLink key={route.path} to={route.path} aria-label={route.text} title={route.text}>
+          <IconFrame><Icon icon={route.icon} /></IconFrame>
+          {route.text}
+        </MenuLink>
+      ))}
+    </Navigation>
   );
-};
+}

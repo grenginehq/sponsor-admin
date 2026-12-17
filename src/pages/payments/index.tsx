@@ -1,27 +1,20 @@
 import { AgGridReact } from "ag-grid-react";
 import type { ColDef } from "ag-grid-community";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
 
-import { Button } from "../../components/Button";
 import { Pill } from "../../components/Pill";
-import { Sidebar } from "../../components/Sidebar";
+import { AdminLayout } from "../../components/AdminLayout";
+import { Card, ExportButton, Row, Title, sponsorTheme } from "../../components/AdminLayout/styles";
 import { payments } from "../../constants";
 import type { Payment } from "../../types/payment";
-import {
-  PaymentsButton,
-  PaymentsDescription,
-  PaymentsHeader,
-  PaymentsHeading,
-  PaymentsTable,
-  StyledPayments,
-} from "./styles";
 
 export function Payments() {
+  const [search, setSearch] = useState("");
   const colDefs: ColDef<Payment>[]  = useMemo(() => {
     return [
       { field: "name", flex: 1 },
-      { field: "email", flex: 1 },
+      { field: "email", flex: 1, minWidth: 220 },
       { field: "totalAmount", flex: 1 },
 
       { field: "currency", flex: 1 },
@@ -33,8 +26,8 @@ export function Payments() {
           alignItems: "center",
           height: "100%",
         },
-        cellRenderer: (props: any) => (
-          <Pill variant={props?.value} label={props?.value} />
+        cellRenderer: ({ value }: { value: "Success" | "Pending" | "Failed" }) => (
+          <Pill variant={value} label={value} />
         ),
       },
       { field: "date", flex: 1 },
@@ -61,32 +54,24 @@ export function Payments() {
   };
 
   return (
-    <StyledPayments>
-      <Sidebar />
-      <PaymentsTable>
-        <PaymentsHeader>
-          <PaymentsHeading>Payments</PaymentsHeading>
-          <PaymentsDescription>
-            View and manage all payments.
-          </PaymentsDescription>
-        </PaymentsHeader>
-        <PaymentsButton>
-          <Button
-            type="button"
-            icon="download"
-            variant="primary"
-            label="Export All"
-            handleClick={handleExport}
-          />
-        </PaymentsButton>
+    <AdminLayout search={search} searchLabel="Search payments" onSearchChange={setSearch}>
+      <Row>
+        <Title>Payments</Title>
+        <ExportButton onClick={handleExport}>↓ Export all</ExportButton>
+      </Row>
+      <Card>
         <AgGridReact
-          pagination={true}
+          theme={sponsorTheme}
+          quickFilterText={search}
+          defaultColDef={{ minWidth: 145 }}
+          pagination
           paginationPageSize={10}
+          paginationPageSizeSelector={false}
           rowData={payments}
           columnDefs={colDefs}
           domLayout="autoHeight"
         />
-      </PaymentsTable>
-    </StyledPayments>
+      </Card>
+    </AdminLayout>
   );
 }

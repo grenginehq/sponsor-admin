@@ -1,6 +1,26 @@
 import type { IconNames } from "../../types/icon";
 
 export const icons: Record<IconNames, string> = {
+  paymentsCard: `<svg width="23" height="23" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="15" rx="3" />
+      <path d="M2 10h20M6 15h4" />
+      <circle cx="17" cy="15" r="2" fill="currentColor" stroke="none" />
+    </svg>`,
+  sponsorEventsCard: `<svg width="23" height="23" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="3" />
+      <path d="M7 3v4m10-4v4M3 10h18" />
+      <path d="m9 15 2 2 4-4" stroke-width="2.4" />
+    </svg>`,
+  usersCard: `<svg width="23" height="23" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2 20v-1a7 5 0 0 1 14 0v1" />
+      <path d="M16 5a3.5 3.5 0 0 1 0 7m2 3q4 1 4 5" stroke-width="2" />
+    </svg>`,
+  categoriesCard: `<svg width="23" height="23" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3 10 5-10 5L2 8Z" />
+      <path d="m2 12 10 5 10-5" stroke-width="2" />
+      <path d="m2 16 10 5 10-5" />
+    </svg>`,
   knot: `<svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0.5 1.49375C0.5 0.80625 1.0575 0.25 1.74375 0.25H11.7563C12.0861 0.25 12.4025 0.381037 12.6357 0.614286C12.869 0.847534 13 1.16389 13 1.49375C13 1.82361 12.869 2.13997 12.6357 2.37321C12.4025 2.60646 12.0861 2.7375 11.7563 2.7375H1.74375C1.41389 2.7375 1.09753 2.60646 0.864286 2.37321C0.631038 2.13997 0.5 1.82361 0.5 1.49375ZM0.5 9C0.5 8.3125 1.0575 7.75625 1.74375 7.75625H24.2562C24.5861 7.75625 24.9025 7.88729 25.1357 8.12054C25.369 8.35378 25.5 8.67014 25.5 9C25.5 9.32986 25.369 9.64622 25.1357 9.87946C24.9025 10.1127 24.5861 10.2437 24.2562 10.2437H1.74375C1.41389 10.2437 1.09753 10.1127 0.864286 9.87946C0.631038 9.64622 0.5 9.32986 0.5 9ZM1.74375 15.2625C1.41389 15.2625 1.09753 15.3935 0.864286 15.6268C0.631038 15.86 0.5 16.1764 0.5 16.5062C0.5 16.8361 0.631038 17.1525 0.864286 17.3857C1.09753 17.619 1.41389 17.75 1.74375 17.75H16.7563C17.0861 17.75 17.4025 17.619 17.6357 17.3857C17.869 17.1525 18 16.8361 18 16.5062C18 16.1764 17.869 15.86 17.6357 15.6268C17.4025 15.3935 17.0861 15.2625 16.7563 15.2625H1.74375Z" fill="black"/>
 </svg>

@@ -1,26 +1,19 @@
 import { AgGridReact } from "ag-grid-react";
 import type { ColDef } from "ag-grid-community";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
 
-import { Button } from "../../components/Button";
-import { Sidebar } from "../../components/Sidebar";
+import { AdminLayout } from "../../components/AdminLayout";
+import { Card, ExportButton, Row, Title, sponsorTheme } from "../../components/AdminLayout/styles";
 import { users } from "../../constants";
 import type { User } from "../../types/user";
-import {
-  UsersButton,
-  UsersDescription,
-  UsersHeader,
-  UsersHeading,
-  UsersTable,
-  StyledUsers,
-} from "./styles";
 
 export function Users() {
+  const [search, setSearch] = useState("");
   const colDefs: ColDef<User>[] = useMemo(() => {
     return [
       { field: "name", flex: 1 },
-      { field: "email", flex: 1 },
+      { field: "email", flex: 1, minWidth: 220 },
       {
         field: "countryCode",
         flex: 1,
@@ -47,30 +40,24 @@ export function Users() {
   };
 
   return (
-    <StyledUsers>
-      <Sidebar />
-      <UsersTable>
-        <UsersHeader>
-          <UsersHeading>Users</UsersHeading>
-          <UsersDescription>View and manage all users.</UsersDescription>
-        </UsersHeader>
-        <UsersButton>
-          <Button
-            type="button"
-            icon="download"
-            variant="primary"
-            label="Export All"
-            handleClick={handleExport}
-          />
-        </UsersButton>
+    <AdminLayout search={search} searchLabel="Search users" onSearchChange={setSearch}>
+      <Row>
+        <Title>Users</Title>
+        <ExportButton onClick={handleExport}>↓ Export all</ExportButton>
+      </Row>
+      <Card>
         <AgGridReact
-          pagination={true}
+          theme={sponsorTheme}
+          quickFilterText={search}
+          defaultColDef={{ minWidth: 145 }}
+          pagination
           paginationPageSize={10}
+          paginationPageSizeSelector={false}
           rowData={users}
           columnDefs={colDefs}
           domLayout="autoHeight"
         />
-      </UsersTable>
-    </StyledUsers>
+      </Card>
+    </AdminLayout>
   );
 }

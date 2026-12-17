@@ -1,80 +1,82 @@
 import styled from "@emotion/styled";
-import { black, black02, InstrumentSans } from "../../styles/abstracts/colors";
+import { aligned, control } from "../../styles/dashboard";
+import { primary, secondary19, yellow02 } from "../../styles/abstracts/colors";
+import { Card, Row } from "../../components/AdminLayout/styles";
 
-export const StyledDashboard = styled.div`
+export const MetricIcon = styled.span`
+  color: black;
   display: grid;
-  grid-template-columns: 232px 1fr;
-  height: 100vh;
-  overflow: hidden;
+  place-items: center;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: ${secondary19};
+  @media (max-width: 800px) { width: 30px; height: 30px; }
 `;
 
-export const DashboardMainContent = styled.div`
-  width: 100%;
-  min-height: 100vh;
-  padding: 24px 16px 48px 16px;
-  display: flex;
-  flex-direction: column;
+export const Metrics = styled.div`
+  display: grid;
   gap: 16px;
-  overflow-y: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  @media (max-width: 800px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 `;
 
-export const DashboardHeadingContainer = styled.div`
-  display: flex;
-  flex-direction: column;
+export const MetricCard = styled(Card)`
+  @media (min-width: 801px) { padding: 16px; }
+`;
+
+export const MetricLabel = styled(Row)`
+  color: #444;
   gap: 4px;
+  @media (max-width: 800px) { font-size: 13px; }
 `;
 
-export const DashboardHeading = styled.h2`
-  color: ${black};
-  font-family: ${InstrumentSans};
-  font-size: 18px;
-  font-style: normal;
+export const MetricValue = styled.strong`
+  display: block;
+  font-size: clamp(26px, 2.7vw, 42px);
+  letter-spacing: -0.045em;
   font-weight: 500;
-  line-height: 28px;
+  margin-bottom: 16px;
 `;
 
-export const DashboardHeadingDescription = styled.p`
-  color: ${black02};
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 20px;
-`;
-
-export const SummaryCardContainer = styled.div`
+export const Charts = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(300px, 1fr));
-  gap: 16px;
-  align-items: center;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  @media (max-width: 800px) { grid-template-columns: minmax(0, 1fr); }
 `;
 
-export const DashboardChartsHeading = styled.h1`
-  color: ${black};
-  font-family: ${InstrumentSans};
-  font-size: 24px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 20px;
+export const PaymentView = styled.select`
+  ${control}
+  cursor: pointer;
 `;
 
-export const DashboardCharts = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  padding: 48px;
+export const FundingPanel = styled.div`
+  background: #f7f7f7;
+  padding: 14px 8px 4px;
+  border-radius: 16px;
+  margin-top: 18px;
 `;
 
-export const DashboardSponsors = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+export const Legend = styled.div`
+  ${aligned}
+  justify-content: flex-end;
+  font-size: 12px;
+  padding-right: 8px;
+  gap: 6px;
 `;
 
-export const DashboardSponsorsHeading = styled.h2`
-  color: ${black};
-  font-family: ${InstrumentSans};
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 20px;
+export const LegendItem = styled.span<{ remaining?: boolean }>`
+  ${aligned}
+  gap: 6px;
+  &::before {
+    content: "";
+    background: ${({ remaining }) => remaining ? primary : yellow02};
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
 `;
